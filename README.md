@@ -76,8 +76,6 @@ requests before adding their estimated ROI to the KPI bar.
    - `TARGET_REPO`: Specifies which repository Devin should work on
 
    **GitHub Token:**
-
-   **GitHub Token:**
    - Go to GitHub Settings → Developer settings → Personal access tokens → Tokens (classic)
    - Click "Generate new token (classic)"
    - Add a descriptive note like "Devin Demo Control Center"
