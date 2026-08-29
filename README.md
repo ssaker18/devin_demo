@@ -69,11 +69,25 @@ requests before adding their estimated ROI to the KPI bar.
 
 2. Set the required values in `.env`:
 
+   **Why these credentials are needed:**
+   - `GITHUB_TOKEN`: Required for the control center to read/write GitHub issues, check PR status, and verify merges
+   - `DEVIN_API_KEY`: Authenticates Devin API requests to start and manage autonomous coding sessions
+   - `DEVIN_ORG_ID`: Identifies your Devin organization for session management and billing
+   - `TARGET_REPO`: Specifies which repository Devin should work on
+
+   **GitHub Token:**
+
    **GitHub Token:**
    - Go to GitHub Settings → Developer settings → Personal access tokens → Tokens (classic)
-   - Generate a new token with `public_repo` scope (for public forks)
-   - For private repos, include `repo` scope
-   - Set as: `GITHUB_TOKEN=ghp_your_token_here`
+   - Click "Generate new token (classic)"
+   - Add a descriptive note like "Devin Demo Control Center"
+   - Select expiration period (recommend 90 days or no expiration for development)
+   - Choose scopes:
+     - For public repositories: `public_repo` 
+     - For private repositories: `repo` (full control)
+   - Click "Generate token"
+   - **Important**: Copy the token immediately (you won't see it again)
+   - Set in `.env`: `GITHUB_TOKEN=ghp_your_copied_token_here`
 
    **Devin API Credentials:**
    - In Devin, go to **Settings → Service users**
@@ -103,7 +117,13 @@ The application will be available at [http://localhost:8501](http://localhost:85
 
 **"GitHub Issues are disabled" error:**
 - Ensure Issues are enabled in your fork's repository settings
-- Verify your GitHub token has the correct permissions
+- Verify your GitHub token has the correct permissions (`public_repo` or `repo`)
+
+**GitHub token authentication errors:**
+- Double-check the token is correctly copied (no extra spaces or characters)
+- Verify the token hasn't expired
+- Confirm the token has the required scopes for your repository type
+- Try regenerating the token if you suspect it was corrupted during copy
 
 **"Unable to start the scan" or Devin API errors:**
 - Check that `DEVIN_API_KEY` and `DEVIN_ORG_ID` are correctly set
@@ -113,7 +133,13 @@ The application will be available at [http://localhost:8501](http://localhost:85
 **"No backlog items yet" message:**
 - First run the "Plant 10 Bugs" workflow to introduce regressions
 - Then run "Scan Repo" to detect them and create GitHub issues
-- Finally, click "Refresh Backlog" to load the issues into the control center
+- Finally, click "Refresh" to load the issues into the control center
+
+**Docker container fails to start:**
+- Ensure Docker and Docker Compose are installed and running
+- Check that the `.env` file exists in the project root
+- Verify all required environment variables are set in `.env`
+- Try `docker compose down` then `docker compose up --build`
 
 ## Evaluation flow
 
